@@ -1,0 +1,40 @@
+package com.classicmodels.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "employees")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Employee {
+
+    @Id
+    @Column(name = "employeeNumber")
+    private Integer employeeNumber;
+
+    @Column(name = "lastName")
+    private String lastName;
+
+    @Column(name = "firstName")
+    private String firstName;
+
+    @Column(name = "extension")
+    private String extension;
+
+    @Column(name = "email")
+    private String email;
+
+    @ManyToOne
+    @JoinColumn(name = "officeCode")
+    private Office office;
+
+    @Column(name = "reportsTo")
+    private Integer reportsTo;
+
+    @Column(name = "jobTitle")
+    private String jobTitle;
+}
